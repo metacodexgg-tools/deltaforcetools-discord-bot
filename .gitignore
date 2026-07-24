@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+*.log
+data/uploads/*
+!data/uploads/.gitkeep
+data/archive/
+python-legacy/__pycache__/
+.DS_Store

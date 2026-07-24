@@ -1,0 +1,354 @@
+{
+  "timestamp": 1782800064.8995435,
+  "builds": [
+    {
+      "weapon_name": "CI-19",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "CI-19 Assault Rifle-Warfare-6HNEL2G0EIPHRNLI0J8JI",
+      "tags": [
+        "All-Rounder",
+        "Meta Build",
+        "Assault"
+      ],
+      "build_id": "636",
+      "author": "deltaforcetools.gg",
+      "copies": 8777
+    },
+    {
+      "weapon_name": "AUG",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "AUG Assault Rifle-Operations-6I04C2G0FSH6GRF76DG60",
+      "tags": [
+        "Meta Build",
+        "Long-Range"
+      ],
+      "build_id": "645",
+      "author": "deltaforcetools.gg",
+      "copies": 5765
+    },
+    {
+      "weapon_name": "AKM",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AKM Assault Rifle-Warfare-6HE0B9808M3TET99CEP38",
+      "tags": [
+        "High Burst",
+        "Recommended Build",
+        "Assault"
+      ],
+      "build_id": "501",
+      "author": "deltaforcetools.gg",
+      "copies": 4164
+    },
+    {
+      "weapon_name": "K416",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "K416 Assault Rifle-Warfare-6HS36340FSH6GRF76DG60",
+      "tags": [
+        "Best Value",
+        "Sustained Fire",
+        "All Classes"
+      ],
+      "build_id": "625",
+      "author": "deltaforcetools.gg",
+      "copies": 3321
+    },
+    {
+      "weapon_name": "S12K",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "6IJ42PS00RSEV0P3C3K7R",
+      "tags": [
+        "Close-Range",
+        "Recommended Build",
+        "Assault"
+      ],
+      "build_id": "668",
+      "author": "KaNeKi 330",
+      "copies": 3243
+    },
+    {
+      "weapon_name": "AS Val",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AS Val Assault Rifle-Warfare-6HLPMQ80EIPHRNLI0J8JI",
+      "tags": [],
+      "build_id": "575",
+      "author": "deltaforcetools.gg",
+      "copies": 3076
+    },
+    {
+      "weapon_name": "AK-12",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AK-12 Assault Rifle-Warfare-6HSGLAG0FSH6GRF76DG60",
+      "tags": [
+        "Meta Build",
+        "All Classes"
+      ],
+      "build_id": "631",
+      "author": "deltaforcetools.gg",
+      "copies": 2637
+    },
+    {
+      "weapon_name": "SMG-45",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "SMG-45 Submachine Gun-Warfare-6EO15NC057RAU0E7AE9HI",
+      "tags": [],
+      "build_id": "646",
+      "author": "deltaforcetools.gg",
+      "copies": 2344
+    },
+    {
+      "weapon_name": "AKS-74",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AKS-74 Assault Rifle-Warfare-6I6KK3S00RR8JACO27GDL",
+      "tags": [],
+      "build_id": "469",
+      "author": "deltaforcetools.gg",
+      "copies": 2216
+    },
+    {
+      "weapon_name": "M4A1",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "M4A1 Assault Rifle-Warfare-6HGO8DS0ED9CPMQ5GIFT9",
+      "tags": [],
+      "build_id": "586",
+      "author": "deltaforcetools.gg",
+      "copies": 1893
+    },
+    {
+      "weapon_name": "CAR-15",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "CAR-15 Assault Rifle-Warfare-6HCOJIO08M3TET99CEP38",
+      "tags": [],
+      "build_id": "483",
+      "author": "deltaforcetools.gg",
+      "copies": 1870
+    },
+    {
+      "weapon_name": "M4A1",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "M4A1 Assault Rifle-Operations-6HLUDLK08M3TET99CEP38",
+      "tags": [],
+      "build_id": "591",
+      "author": "deltaforcetools.gg",
+      "copies": 1679
+    },
+    {
+      "weapon_name": "AUG",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AUG Assault Rifle-Warfare-6HHH46C0EIPHRNLI0J8JI",
+      "tags": [],
+      "build_id": "583",
+      "author": "deltaforcetools.gg",
+      "copies": 1482
+    },
+    {
+      "weapon_name": "Vector",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "Vector Submachine Gun-Warfare-6JF8GPC073PLKDGT2OU3K",
+      "tags": [
+        "Meta Build",
+        "All Classes"
+      ],
+      "build_id": "435",
+      "author": "deltaforcetools.gg",
+      "copies": 1468
+    },
+    {
+      "weapon_name": "AS Val",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "AS Val Assault Rifle-Operations-6HG75B805KBR2BJ359PNA",
+      "tags": [],
+      "build_id": "513",
+      "author": "deltaforcetools.gg",
+      "copies": 1393
+    },
+    {
+      "weapon_name": "M249",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "M249 Light Machine Gun-Warfare-6ENLHP80E251LPP6RI7LF",
+      "tags": [],
+      "build_id": "445",
+      "author": "deltaforcetools.gg",
+      "copies": 1380
+    },
+    {
+      "weapon_name": "MP5",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "MP5 Submachine Gun-Warfare-6HSGMUO0FSH6GRF76DG60",
+      "tags": [
+        "Meta Build"
+      ],
+      "build_id": "632",
+      "author": "deltaforcetools.gg",
+      "copies": 1371
+    },
+    {
+      "weapon_name": "M16A4",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "M16A4 Assault Rifle-Warfare-6ENTK5G00U98BTLV400GS",
+      "tags": [],
+      "build_id": "491",
+      "author": "deltaforcetools.gg",
+      "copies": 1360
+    },
+    {
+      "weapon_name": "R93",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "R93 Sniper Rifle-Warfare-6ESARI80BPQR609FCOJ8N",
+      "tags": [],
+      "build_id": "470",
+      "author": "deltaforcetools.gg",
+      "copies": 1351
+    },
+    {
+      "weapon_name": "CI-19",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "CI-19 Assault Rifle-Operations-6HEQHRS08M3TET99CEP38",
+      "tags": [],
+      "build_id": "509",
+      "author": "deltaforcetools.gg",
+      "copies": 1263
+    },
+    {
+      "weapon_name": "M7",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "M7 Battle Rifle-Warfare-6HGF7N408M3TET99CEP38",
+      "tags": [],
+      "build_id": "523",
+      "author": "deltaforcetools.gg",
+      "copies": 1147
+    },
+    {
+      "weapon_name": "CAR-15",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "CAR-15 Assault Rifle-Operations-6HRGMFG0FSH6GRF76DG60",
+      "tags": [
+        "Meta Build",
+        "Best Value"
+      ],
+      "build_id": "615",
+      "author": "deltaforcetools.gg",
+      "copies": 1102
+    },
+    {
+      "weapon_name": "SV-98 Sniper Rifle",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "SV-98 Sniper Rifle-Warfare-6EKJIJ80AVG5CJCFDNV7J",
+      "tags": [],
+      "build_id": "461",
+      "author": "deltaforcetools.gg",
+      "copies": 1064
+    },
+    {
+      "weapon_name": "K416",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "K416 Assault Rifle-Warfare-6HS35JS0FSH6GRF76DG60",
+      "tags": [
+        "Best Value",
+        "Sustained Fire",
+        "All Classes"
+      ],
+      "build_id": "624",
+      "author": "deltaforcetools.gg",
+      "copies": 1048
+    },
+    {
+      "weapon_name": "MP7",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "MP7 Submachine Gun-Warfare-6HJ48GS08M3TET99CEP38",
+      "tags": [],
+      "build_id": "573",
+      "author": "deltaforcetools.gg",
+      "copies": 1016
+    },
+    {
+      "weapon_name": "AK-12",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "AK-12 Assault Rifle-Operations-6FQ2FN804CN8B128UE6UU",
+      "tags": [],
+      "build_id": "495",
+      "author": "deltaforcetools.gg",
+      "copies": 967
+    },
+    {
+      "weapon_name": "M249",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "M249 Light Machine Gun-Operations-6JF88H4073PLKDGT2OU3K",
+      "tags": [
+        "Meta Build"
+      ],
+      "build_id": "588",
+      "author": "deltaforcetools.gg",
+      "copies": 917
+    },
+    {
+      "weapon_name": "SR-3M",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "SR-3M Compact Assault Rifle-Operations-6I5KMSC00RR8JACO27GDL",
+      "tags": [],
+      "build_id": "494",
+      "author": "deltaforcetools.gg",
+      "copies": 826
+    },
+    {
+      "weapon_name": "AWM",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "AWM Sniper Rifle-Warfare-6EO539004RP0OU9EQA4FD",
+      "tags": [],
+      "build_id": "407",
+      "author": "deltaforcetools.gg",
+      "copies": 806
+    },
+    {
+      "weapon_name": "SCAR-H",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "SCAR-H Battle Rifle-Operations-6HSGEJ40FSH6GRF76DG60",
+      "tags": [
+        "Beginner-Friendly"
+      ],
+      "build_id": "626",
+      "author": "deltaforcetools.gg",
+      "copies": 805
+    },
+    {
+      "weapon_name": "VSS Marksman Rifle",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "6H1TUPC02L400JRD1UIHB",
+      "tags": [],
+      "build_id": "398",
+      "author": "deltaforcetools.gg",
+      "copies": 753
+    },
+    {
+      "weapon_name": "G3",
+      "game_mode": "Havoc Warfare",
+      "loadout_code": "G3 Battle Rifle-Warfare-6EME6M003PCD6I8KP0DLE",
+      "tags": [],
+      "build_id": "472",
+      "author": "deltaforcetools.gg",
+      "copies": 747
+    },
+    {
+      "weapon_name": "MCX LT",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "MCX LT Assault Rifle-Operations-6JL5U1C073PI62OT9AFJ2",
+      "tags": [
+        "Beginner-Friendly"
+      ],
+      "build_id": "886",
+      "author": "deltaforcetools.gg",
+      "copies": 746
+    },
+    {
+      "weapon_name": "SG552",
+      "game_mode": "Hazard Operations",
+      "loadout_code": "SG552 Assault Rifle-Operations-6HRGFNK0FSH6GRF76DG60",
+      "tags": [
+        "High Burst",
+        "Beginner-Friendly"
+      ],
+      "build_id": "614",
+      "author": "deltaforcetools.gg",
+      "copies": 737
+    }
+  ]
+}
