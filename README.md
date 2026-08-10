@@ -12,6 +12,7 @@
 </div>
 
 ---
+<img width="483" height="646" alt="image" src="https://github.com/user-attachments/assets/0fd9b716-3340-4556-aa80-c2796a7bd640" />
 
 ## 🚀 Two Ways to Use This Bot
 
