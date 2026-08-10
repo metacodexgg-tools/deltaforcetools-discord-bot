@@ -11,6 +11,8 @@ function intEnv(key: string, fallback: number): number {
   return Number.isFinite(v) && v > 0 ? v : fallback;
 }
 
+const invitePermissions = intEnv('INVITE_PERMISSIONS', 117824); // SendMessages, EmbedLinks, ReadHistory, UseSlash, AddReactions
+
 export const config = {
   port: intEnv('PORT', 8000),
 
@@ -20,6 +22,14 @@ export const config = {
 
   apiBase: process.env.API_BASE_URL || `http://localhost:${process.env.PORT || '8000'}`,
   siteUrl: process.env.SITE_URL || 'https://deltaforcetools.gg',
+
+  // 一键邀请链接（OAuth2 添加机器人流程），供 /invite 与欢迎帖使用
+  invitePermissions,
+  botInviteUrl: `https://discord.com/oauth2/authorize?client_id=${
+    process.env.DISCORD_CLIENT_ID || ''
+  }&scope=bot%20applications.commands&permissions=${invitePermissions}`,
+  // 你自己的官方社区服务器（可选，展示在邀请帖里）
+  supportServerUrl: process.env.SUPPORT_SERVER_URL || '',
 
   // 官方 weapon-loadouts 接口（实时数据源）。注意：不要在此硬编码密钥，统一从 .env 注入。
   apiToken: process.env.API_TOKEN || '',

@@ -5,5 +5,7 @@ dist/
 data/uploads/*
 !data/uploads/.gitkeep
 data/archive/
+data/guilds.json
 python-legacy/__pycache__/
+python-legacy/builds_cache.json
 .DS_Store

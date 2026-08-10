@@ -6,6 +6,7 @@ import nunjucks from 'nunjucks';
 import { config } from './config';
 import { fetchLoadouts } from './api';
 import { botStatus } from './status';
+import { initTracking, getGuildStats, getGuilds } from './tracking';
 import { WeaponBuild } from './types';
 
 const MIME: Record<string, string> = {
@@ -60,6 +61,9 @@ export function createServer(): Koa {
   const app = new Koa();
   const router = new Router();
 
+  // 启动时把磁盘上的服务器快照载入内存（供 /growth 看板与 /api/guilds 使用）
+  initTracking();
+
   // ---- Inline static middleware (uploads + static) ----
   app.use(serveStatic);
 
@@ -93,6 +97,26 @@ export function createServer(): Koa {
       ctx.status = 502;
       ctx.body = { error: (e as Error).message };
     }
+  });
+
+  // ===================== Fission: guild tracking API + growth dashboard =====================
+  router.get('/api/guilds', (ctx) => {
+    ctx.set('Cache-Control', 'no-store');
+    ctx.body = { stats: getGuildStats(), guilds: getGuilds() };
+  });
+
+  router.get('/growth', (ctx) => {
+    const raw = getGuildStats();
+    const stats = {
+      guildCount: raw.guildCount,
+      totalMembers: raw.totalMembers.toLocaleString(),
+    };
+    const guilds = getGuilds().slice(0, 50).map((g) => ({
+      name: g.name,
+      memberCount: g.memberCount.toLocaleString(),
+      joinedDate: new Date(g.joinedAt).toISOString().slice(0, 10),
+    }));
+    render(ctx, 'growth.html', { stats, guilds });
   });
 
   // ===================== Read-only Admin Pages =====================

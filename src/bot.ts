@@ -7,11 +7,17 @@ import {
   ActionRowBuilder,
   StringSelectMenuBuilder,
   StringSelectMenuOptionBuilder,
+  ButtonBuilder,
+  ButtonStyle,
+  PermissionsBitField,
+  ChannelType,
   ComponentType,
   ActivityType,
   Message,
+  type Guild,
   type ChatInputCommandInteraction,
   type StringSelectMenuInteraction,
+  type TextChannel,
 } from 'discord.js';
 import { REST } from '@discordjs/rest';
 import { Routes } from 'discord.js';
@@ -19,6 +25,7 @@ import { config } from './config';
 import { WeaponBuild } from './types';
 import { fetchLoadouts, fetchDailyCodes, WeaponLoadoutError } from './api';
 import { botStatus } from './status';
+import { recordGuild, removeGuild } from './tracking';
 
 // ===================== Anti-abuse: per-user cooldown (auto-cleaned) =====================
 
@@ -219,6 +226,12 @@ const commands = [
         ),
     ),
   new SlashCommandBuilder().setName('help').setDescription('List all commands and how to use the bot'),
+  new SlashCommandBuilder()
+    .setName('invite')
+    .setDescription('Add DeltaForce Tools to your own server + see our reach'),
+  new SlashCommandBuilder()
+    .setName('stats')
+    .setDescription('Bot growth: servers, total reach & top communities'),
 ];
 
 async function registerCommands(): Promise<void> {
@@ -260,11 +273,60 @@ async function handleCommand(interaction: ChatInputCommandInteraction): Promise<
             { name: '/daily', value: 'Today’s free redeem codes.', inline: false },
             { name: '/auction', value: 'Auction house price tracker.', inline: false },
             { name: '/map', value: '2D & 3D interactive maps (loot, extracts, spawns).', inline: false },
+            { name: '/invite', value: 'Add the bot to your own server (one-click link).', inline: false },
+            { name: '/stats', value: 'Our growth: servers, reach & top communities.', inline: false },
             { name: '/help', value: 'Show this message.', inline: false },
           )
           .setFooter({ text: '🔥 Powered by deltaforcetools.gg' }),
       ],
     });
+    return;
+  }
+
+  if (cmd === 'invite') {
+    const { guildCount, totalMembers } = computeReach();
+    const embed = new EmbedBuilder()
+      .setTitle('➕ Add DeltaForce Tools to your server')
+      .setDescription(
+        `Bring free weapon loadouts, daily codes, auction prices & maps to your community!\n\n` +
+          `🔥 Already helping **${guildCount}** server${guildCount === 1 ? '' : 's'} with **${totalMembers.toLocaleString()}** players.`,
+      )
+      .setColor(0x22c55e)
+      .addFields({ name: '🌐 Website', value: `[deltaforcetools.gg](${config.siteUrl})`, inline: true });
+    if (config.supportServerUrl) {
+      embed.addFields({ name: '💬 Community', value: `[Join our Discord](${config.supportServerUrl})`, inline: true });
+    }
+    embed.setFooter({ text: '🔥 deltaforcetools.gg — Loadouts, Maps, Auction & Daily Codes' });
+    // 非 ephemeral：让频道里其他人也能看到并点击 → 裂变
+    await interaction.reply({ embeds: [embed], components: [inviteRow()] });
+    return;
+  }
+
+  if (cmd === 'stats') {
+    const { guildCount, totalMembers } = computeReach();
+    const embed = new EmbedBuilder()
+      .setTitle('📈 DeltaForce Tools — Growth')
+      .setDescription('Our reach across all connected communities.')
+      .setColor(0x3b82f6)
+      .addFields(
+        { name: '🏠 Servers', value: String(guildCount), inline: true },
+        { name: '👥 Players Reached', value: totalMembers.toLocaleString(), inline: true },
+      );
+    const liveGuilds = clientRef ? Array.from(clientRef.guilds.cache.values()) : [];
+    const top = [...liveGuilds].sort((a, b) => b.memberCount - a.memberCount).slice(0, 5);
+    if (top.length) {
+      top.forEach((g, i) => {
+        embed.addFields({
+          name: `#${i + 1}  ${g.name}`,
+          value: `${g.memberCount.toLocaleString()} members`,
+          inline: false,
+        });
+      });
+    } else {
+      embed.addFields({ name: '🌱', value: 'No communities tracked yet — use /invite to add us!', inline: false });
+    }
+    embed.setFooter({ text: '🔥 deltaforcetools.gg — Invite the bot: /invite' });
+    await interaction.reply({ embeds: [embed] });
     return;
   }
 
@@ -423,6 +485,82 @@ async function handleCommand(interaction: ChatInputCommandInteraction): Promise<
   }
 }
 
+// ===================== Fission: invite / stats / guild tracking =====================
+
+// 实时统计机器人当前覆盖的服务器数与玩家数（用于社交证明）
+function computeReach(): { guildCount: number; totalMembers: number } {
+  const guilds = clientRef ? Array.from(clientRef.guilds.cache.values()) : [];
+  return {
+    guildCount: guilds.length,
+    totalMembers: guilds.reduce((s, g) => s + (g.memberCount || 0), 0),
+  };
+}
+
+// 一行"添加机器人"链接按钮，复用 OAuth2 邀请链接
+function inviteRow(): ActionRowBuilder<ButtonBuilder> {
+  const btn = new ButtonBuilder()
+    .setLabel('Add to Server')
+    .setStyle(ButtonStyle.Link)
+    .setURL(config.botInviteUrl)
+    .setEmoji('🔗');
+  return new ActionRowBuilder<ButtonBuilder>().addComponents(btn);
+}
+
+// 在刚加入的服务器里找一个机器人能发消息的文字频道（优先 system / general / bot / welcome）
+function findPostableChannel(guild: Guild): TextChannel | null {
+  const me = guild.members.me;
+  if (!me) return null;
+  const textChannels = Array.from(guild.channels.cache.values()).filter(
+    (c): c is TextChannel => c.type === ChannelType.GuildText,
+  );
+  const score = (c: TextChannel): number => {
+    const n = c.name.toLowerCase();
+    if (guild.systemChannelId && c.id === guild.systemChannelId) return 0;
+    if (n.includes('general')) return 1;
+    if (n.includes('bot')) return 2;
+    if (n.includes('welcome')) return 3;
+    return 9;
+  };
+  const ranked = [...textChannels].sort((a, b) => score(a) - score(b));
+  for (const c of ranked) {
+    const perms = c.permissionsFor(me);
+    if (perms?.has(PermissionsBitField.Flags.SendMessages) && perms.has(PermissionsBitField.Flags.EmbedLinks)) {
+      return c;
+    }
+  }
+  return null;
+}
+
+// 进新服自动发欢迎帖：既是落地引导，也是"二次传播"入口（帖里带邀请链接）
+async function postWelcome(guild: Guild): Promise<void> {
+  const channel = findPostableChannel(guild);
+  if (!channel) return;
+  const desc = [
+    `Free Delta Force tools are now live in **${guild.name}**!`,
+    '',
+    '• `/loadout <weapon>` — search weapon build codes',
+    '• `/daily` — today’s free redeem codes',
+    '• `/auction` — real-time auction prices',
+    '• `/map` — interactive loot / extract maps',
+    '',
+    `🌐 [deltaforcetools.gg](${config.siteUrl})`,
+  ].join('\n');
+  const embed = new EmbedBuilder()
+    .setTitle('🤖 DeltaForce Tools is here!')
+    .setDescription(desc)
+    .setColor(0x22c55e)
+    .setFooter({ text: '🔥 deltaforcetools.gg — Invite me to more servers with /invite' });
+  await channel.send({ embeds: [embed], components: [inviteRow()] });
+}
+
+// 周期刷新各服务器成员数，保证 /stats 与看板数据新鲜
+function refreshGuildTracking(): void {
+  if (!clientRef) return;
+  for (const g of clientRef.guilds.cache.values()) {
+    recordGuild({ id: g.id, name: g.name, memberCount: g.memberCount });
+  }
+}
+
 // ===================== Bot setup =====================
 
 const WEAPON_KEYWORDS = [
@@ -453,6 +591,7 @@ export async function startBot(): Promise<void> {
     botStatus.username = client.user?.tag ?? '';
     botStatus.startedAt = Date.now();
     client.user?.setActivity('/loadout — deltaforcetools.gg', { type: ActivityType.Listening });
+    refreshGuildTracking(); // 上线即同步一次服务器快照
     console.log(`[bot] Logged in as ${botStatus.username} (ID: ${client.user?.id})`);
     console.log(`[bot] Live API: ${config.externalApiBase}  |  Site: ${config.siteUrl}`);
     console.log('[bot] Try: /loadout CI-19');
@@ -522,6 +661,22 @@ export async function startBot(): Promise<void> {
       /* 自动回复失败静默忽略，不影响主流程 */
     }
   });
+
+  // ===================== 裂变：服务器归属与二次传播 =====================
+  client.on('guildCreate', async (guild) => {
+    recordGuild({ id: guild.id, name: guild.name, memberCount: guild.memberCount });
+    console.log(`[bot] Joined guild "${guild.name}" (${guild.memberCount} members)`);
+    // 进新服自动发欢迎帖，帖内含邀请链接 → 该服成员可见并继续传播
+    await postWelcome(guild).catch(() => undefined);
+  });
+
+  client.on('guildDelete', (guild) => {
+    removeGuild(guild.id);
+    console.log(`[bot] Left guild "${guild.name}" (${guild.id})`);
+  });
+
+  // 每 30 分钟刷新一次各服务器成员数，保持 /stats 与看板数据新鲜
+  setInterval(refreshGuildTracking, 30 * 60_000);
 
   // 网关延迟心跳，供 /health 使用
   setInterval(() => {
